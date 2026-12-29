@@ -2,6 +2,7 @@
   "name": "tanstack-router-testv1",
   "private": true,
   "version": "0.0.0",
+  "packageManager": "yarn@1.22.22",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,6 +13,7 @@
   "dependencies": {
     "@tanstack/react-query": "^5.27.5",
     "@tanstack/react-router": "^1.17.4",
+    "@tanstack/react-table": "^8.15.3",
     "@tanstack/react-virtual": "^3.2.0",
     "axios": "^1.6.7",
     "react": "^18.2.0",
