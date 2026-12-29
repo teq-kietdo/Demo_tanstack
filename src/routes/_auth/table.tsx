@@ -5,6 +5,7 @@ import BasicTable from "../../components/BasicTable";
 import FilterTable from "../../components/FilterTable";
 
 import SortingTable from "../../components/SortingTable";
+import VirtualTable from "../../components/VirtualTable";
 
 export const Route = createFileRoute("/_auth/table")({
   component: () => <Table />,
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/_auth/table")({
 });
 const Table = () => {
   const { data: movie } = Route.useLoaderData();
+  console.log(movie);
   const [data] = useState(movie?.results || []);
 
   return (
@@ -27,8 +29,9 @@ const Table = () => {
       <br />
       <br />
       <br />
-      <FilterTable data={data} />
-      {/* <SortingTable data={data} /> */}
+      {/* <FilterTable data={data} /> */}
+      <SortingTable data={data} />
+      {/* <VirtualTable /> */}
       <br />
     </div>
   );

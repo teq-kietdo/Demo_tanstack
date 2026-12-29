@@ -9,4 +9,5 @@ export const NavbarItem: INavbarItem[] = [
   { href: "/profile", title: "Profile" },
   { href: "/table", title: "Table" },
   { href: "/login", title: "Login" },
+  { href: "/virtual", title: "Virtual" },
 ];

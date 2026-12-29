@@ -14,6 +14,7 @@ import { Route as rootRoute } from './routes/__root'
 import { Route as LoginImport } from './routes/login'
 import { Route as AuthImport } from './routes/_auth'
 import { Route as AuthIndexImport } from './routes/_auth/index'
+import { Route as AuthVirtualImport } from './routes/_auth/virtual'
 import { Route as AuthVideoImport } from './routes/_auth/video'
 import { Route as AuthTelevisionImport } from './routes/_auth/television'
 import { Route as AuthTableImport } from './routes/_auth/table'
@@ -34,6 +35,11 @@ const AuthRoute = AuthImport.update({
 
 const AuthIndexRoute = AuthIndexImport.update({
   path: '/',
+  getParentRoute: () => AuthRoute,
+} as any)
+
+const AuthVirtualRoute = AuthVirtualImport.update({
+  path: '/virtual',
   getParentRoute: () => AuthRoute,
 } as any)
 
@@ -94,6 +100,10 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthVideoImport
       parentRoute: typeof AuthImport
     }
+    '/_auth/virtual': {
+      preLoaderRoute: typeof AuthVirtualImport
+      parentRoute: typeof AuthImport
+    }
     '/_auth/': {
       preLoaderRoute: typeof AuthIndexImport
       parentRoute: typeof AuthImport
@@ -110,6 +120,7 @@ export const routeTree = rootRoute.addChildren([
     AuthTableRoute,
     AuthTelevisionRoute,
     AuthVideoRoute,
+    AuthVirtualRoute,
     AuthIndexRoute,
   ]),
   LoginRoute,
