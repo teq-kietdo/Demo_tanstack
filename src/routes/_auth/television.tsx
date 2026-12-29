@@ -34,7 +34,7 @@ function TelevisionPage() {
         const res = await MovieService.getTelevision(pageParam);
         return res.data;
       },
-      initialPageParam: undefined || "",
+      initialPageParam: "",
       getNextPageParam: (previousData) => {
         if (previousData) {
           return (previousData.page + 1).toString();
